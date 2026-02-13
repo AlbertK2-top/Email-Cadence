@@ -1,0 +1,20 @@
+{
+  "name": "worker",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "ts-node-dev --respawn --transpile-only src/worker.ts",
+    "start": "node dist/worker.js",
+    "build": "tsc -p tsconfig.json"
+  },
+  "dependencies": {
+    "@temporalio/worker": "*",
+    "@temporalio/activity": "*",
+    "@temporalio/workflow": "*",
+    "typescript": "^5.2.2"
+  },
+  "devDependencies": {
+    "ts-node-dev": "^2.0.0",
+    "typescript": "^5.2.2"
+  }
+}
