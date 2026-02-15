@@ -6,7 +6,7 @@ async function getClient(): Promise<WorkflowClient> {
   if (cachedClient) return cachedClient;
   const address = process.env.TEMPORAL_CONNECTION;
   if (!address) throw new Error('Temporal connection not configured');
-  const connection = new Connection({ address });
+  const connection = await Connection.connect({ address });
   const namespace = process.env.TEMPORAL_NAMESPACE || 'default';
   cachedClient = new WorkflowClient({ connection, namespace });
   return cachedClient;

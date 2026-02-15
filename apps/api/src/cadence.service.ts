@@ -14,7 +14,7 @@ export class CadenceService {
   }
 
   get(id: string) {
-    const row = db.prepare('SELECT * FROM cadences WHERE id = ?').get(id);
+    const row = db.prepare('SELECT * FROM cadences WHERE id = ?').get(id) as any;
     if (!row) return null;
     return { id: row.id, name: row.name, steps: JSON.parse(row.steps), updatedAt: row.updatedAt };
   }

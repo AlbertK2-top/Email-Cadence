@@ -5,8 +5,8 @@ const { sendEmailActivity } = proxyActivities<typeof activities>({ startToCloseT
 
 type Step = any;
 
-const updateCadenceSignal = defineSignal<'updateCadence', [Step[]]>('updateCadence');
-const getStateQuery = defineQuery('getState');
+const updateCadenceSignal = defineSignal<[Step[]]>('updateCadence');
+const getStateQuery = defineQuery<{ currentStepIndex: number; stepsVersion: number; status: string; steps: Step[] }>('getState');
 
 let steps: Step[] = [];
 let currentStepIndex = 0;

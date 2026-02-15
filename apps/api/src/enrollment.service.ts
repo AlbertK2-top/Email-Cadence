@@ -33,7 +33,7 @@ export class EnrollmentService {
   }
 
   get(id: string) {
-    const row = db.prepare('SELECT * FROM enrollments WHERE id = ?').get(id);
+    const row = db.prepare('SELECT * FROM enrollments WHERE id = ?').get(id) as any;
     if (!row) return null;
     return { id: row.id, cadenceId: row.cadenceId, contactEmail: row.contactEmail, status: row.status, currentStepIndex: row.currentStepIndex, stepsVersion: row.stepsVersion, workflowId: row.workflowId } as Enrollment;
   }

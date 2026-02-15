@@ -27,7 +27,8 @@ export class EnrollmentsController {
           this.enrollments.update(enrollment.id, { workflowId });
           console.log('Started Temporal workflow', workflowId);
         } catch (startErr) {
-          console.error('Failed to start Temporal workflow:', startErr.message || startErr);
+          const errMsg = startErr instanceof Error ? startErr.message : String(startErr);
+          console.error('Failed to start Temporal workflow:', errMsg);
           // fallback to local runner
           const localId = this.enrollments.startLocalWorkflow(enrollment.id, cadence.steps);
           console.log('Started local runner as fallback', localId);
@@ -55,7 +56,8 @@ export class EnrollmentsController {
         const state = await queryWorkflowState(e.workflowId);
         return { ...e, temporalState: state };
       } catch (err) {
-        console.error('Error querying workflow state:', err.message || err);
+        const errMsg = err instanceof Error ? err.message : String(err);
+        console.error('Error querying workflow state:', errMsg);
         return { ...e, temporalStateError: String(err) };
       }
     }
@@ -93,7 +95,8 @@ export class EnrollmentsController {
           if (ok) console.log(`Signaled local runner for enrollment ${id}`);
         }
       } catch (sigErr) {
-        console.error('Error signaling workflow:', sigErr.message || sigErr);
+        const errMsg = sigErr instanceof Error ? sigErr.message : String(sigErr);
+        console.error('Error signaling workflow:', errMsg);
       }
     })();
 
